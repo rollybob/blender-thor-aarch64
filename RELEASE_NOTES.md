@@ -1,13 +1,31 @@
-# blender-5.2.2-thor-aarch64-cuda13-r2 (unofficial community build)
+# blender-5.2.2-thor-aarch64-cuda13-r3 (unofficial community build)
 
-**r2 replaces the first 5.2.2 download - please update.** That build rendered *instanced* objects
+**r3 = r2 plus working File > New templates.** In every earlier download (5.2.2 r1/r2, and the four
+templates of 4.5.13) the 2D Animation, Sculpting, Storyboarding, VFX and Video Editing templates were
+~130-byte git-LFS placeholder files instead of real .blend files, so picking one quietly opened the General startup file
+(the console shows `Unrecognized file format`). Everything else is unchanged: same Blender binary, same
+GPU kernels, same libraries - the tarball differs from r2 only in those five `startup.blend` files.
+
+## What's new in r3
+- **Fix:** all five File > New app templates ship as real files and open their own workspaces
+  (e.g. Video Editing -> Sequencer layout, VFX -> Motion Tracking / Masking / Compositing).
+- New `verify/app_templates_test.py` (`RESULT: OK` on r3; r2 and older fail it).
+- New `recipe/unstub_lfs.py`: fixes an existing install in place (no re-download), e.g.
+  `python3 unstub_lfs.py /path/to/blender-5.2.2-r2-dir` - fetches the real files from Blender's LFS
+  server and checks each one's sha256 before writing.
+- Recipe: the clone step now pulls the templates and bundled assets with the datafiles, and
+  `recipe/30-assets.sh` replaces any LFS stub found in an installed build without relinking `blender`
+  (the old `ninja install` there silently dropped the jemalloc link).
+
+## r2 (2026-10-11)
+r2 replaced the first 5.2.2 download. That build rendered *instanced* objects
 (linked duplicates, motion-blurred objects, subsurface-scattering materials) **invisible on the GPU**
 in Cycles CUDA - for example the Open Data "classroom" scene lost all of its desks and chairs and
 "monster" lost the monster. Cause: a GCC 14.1/14.2 aarch64 miscompile (Ubuntu 24.04's `g++-14`) in Cycles' BVH2 packer (details in
 `CHANGES-vs-upstream.md`, patch 0009). CPU renders, EEVEE and the 4.5.13 release were not affected.
 Check any build with `blender -b --factory-startup -P verify/cycles_instancing_test.py`.
 
-## What's new in r2
+### What was new in r2
 - **Fix:** instanced objects render on the GPU again (PATCHES/0009). GPU renders now match CPU on the
   Open Data scenes and on hair / volume / SSS / motion-blur test scenes.
 - **Faster Cycles on Thor:** tuned sm_110 launch bounds for the BVH intersect and shade kernels
@@ -35,15 +53,16 @@ Other sm_90+ CUDA-13 aarch64 hosts should work (kernels ship compute_90 PTX too)
 - EEVEE-Next - GPU-accelerated on **both the OpenGL and Vulkan backends**, GUI and fully headless
   (`--gpu-backend vulkan` renders on Thor's NVIDIA Vulkan 1.4 driver).
 - HarfBuzz + FriBidi - complex-script and bidirectional (RTL) text shaping.
+- File > New app templates - 2D Animation, Sculpting, Storyboarding, VFX, Video Editing.
 
 ## Downloads
-- `blender-5.2.2-thor-aarch64-cuda13-r2.tar.zst` (~281 MB) - portable build. Requires JetPack 7 /
+- `blender-5.2.2-thor-aarch64-cuda13-r3.tar.zst` (~281 MB) - portable build. Requires JetPack 7 /
   CUDA 13 driver (580+) on the target; we do not bundle NVIDIA libraries.
 - `SHA256SUMS` - verify with `sha256sum -c SHA256SUMS`.
 
 ## Install / run
 ```
-zstd -d blender-5.2.2-thor-aarch64-cuda13-r2.tar.zst -o blender.tar
+zstd -d blender-5.2.2-thor-aarch64-cuda13-r3.tar.zst -o blender.tar
 tar xf blender.tar
 ./blender            # or ./blender --version
 ```
@@ -60,5 +79,6 @@ blender -> assets -> verify flow was validated from scratch on Jetson AGX Thor a
 backends (Cycles CUDA, GPU-OIDN, OSL, EEVEE on OpenGL + Vulkan).
 
 ## Note vs the 4.5.13 release
-The older `v4.5.13-thor-aarch64-cuda13` release remains available for anyone who needs it. 5.2.2 adds
+The older 4.5.13 build remains available for anyone who needs it - use `v4.5.13-thor-aarch64-cuda13-r2`
+(same templates fix). 5.2.2 adds
 the Vulkan backend and HarfBuzz/FriBidi text shaping on top of the same CUDA/OIDN/OSL feature set.

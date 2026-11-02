@@ -48,9 +48,10 @@ GIT_LFS_SKIP_SMUDGE=1 git clone --branch v5.2.2 --single-branch \
 cd blender
 git config lfs.url https://projects.blender.org/blender/blender.git/info/lfs
 git lfs pull --include="release/datafiles/**"      # required datafiles (fonts/OCIO/startup)
+git lfs pull --include="assets/**,scripts/startup/bl_app_templates_system/**"  # brushes, node assets, File > New templates
 
 # apply this repo's patch set (choose one):
-git am /path/to/blender-thor-aarch64/PATCHES/000*.patch          # preserves per-fix history
+git am /path/to/blender-thor-aarch64/PATCHES/00*.patch           # 0001..0011, preserves per-fix history
 #   or:
 git apply /path/to/blender-thor-aarch64/PATCHES/thor-aarch64-cuda13-combined.diff
 ```
@@ -69,7 +70,8 @@ Then set BLENDER_SRC to this checkout and run the phase scripts in order:
 export BLENDER_SRC=$PWD
 ../blender-thor-aarch64/recipe/10-deps.sh      # Phase 1: dependency stack (the long one)
 ../blender-thor-aarch64/recipe/20-blender.sh   # Phase 2: Blender itself (built with GCC 14)
-../blender-thor-aarch64/recipe/30-assets.sh    # un-stub bundled brush/geometry-node assets
+../blender-thor-aarch64/recipe/25-jemalloc.sh  # Phase 2b: jemalloc (re-run after every rebuild)
+../blender-thor-aarch64/recipe/30-assets.sh    # replace any installed git-LFS stub (assets, File > New templates)
 ```
 Verify with the scripts in ../verify/ (see the top-level README).
 

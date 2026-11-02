@@ -6,7 +6,7 @@ JetPack 7, CUDA 13, Ubuntu 24.04 aarch64). The Cycles CUDA arch selection, the V
 feature flags, and the GCC-14 compiler pin are **not** source patches - they are configure flags set
 by `recipe/20-blender.sh` (see "Configure-flag choices" at the bottom).
 
-## The patches (PATCHES/000*.patch)
+## The patches (PATCHES/00*.patch)
 
 ### 0001 - deps/cython: tolerate setuptools 63.2.0 install_egg_info crash (|| true)
 setuptools 63.2.0 crashes in `install_egg_info` AFTER Cython's files are already installed and numpy
@@ -103,6 +103,17 @@ the builder's user name. The packager drops `__pycache__`, strips ELF debug info
 prefix to a same-length placeholder (inside compressed files too), sets blender's RUNPATH to
 `$ORIGIN/lib`, writes root-owned tar entries, and refuses to pack if the home path or user name is
 still found anywhere. The r2 tarball was produced with it.
+
+## Git-LFS files (r3): bundled assets + File > New app templates
+Not a source change. Blender keeps its `.blend` data files in git-LFS, which the GitHub mirror does not
+serve, and the recipe's LFS-skipping clone only pulled `release/datafiles/**`. The bundled assets were
+already fetched by `30-assets.sh`, but the five app templates
+(`scripts/startup/bl_app_templates_system/*/startup.blend`) were installed - and shipped in r1/r2 and
+4.5.13 - as ~130-byte pointer stubs; Blender then falls back to the General startup file without an
+error. The clone step now pulls `assets/**` and the templates too; `30-assets.sh` replaces any stub left
+in an installed build by sha256 (copying instead of `ninja install`, which would relink `blender` and drop
+jemalloc); `unstub_lfs.py` does the same for an extracted release with no checkout;
+`verify/app_templates_test.py` checks the result.
 
 ## Dropped vs the 4.5.13 recipe (obsolete upstream)
 - **sqlite autoreconf patch** - sqlite 3.51.x switched to the TCL `autosetup` build system (no
