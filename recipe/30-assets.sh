@@ -11,7 +11,7 @@
 # would silently drop the jemalloc link added by 25-jemalloc.sh.
 set -euo pipefail
 
-: "${BLENDER_SRC:?set BLENDER_SRC to your patched blender v5.2.2 checkout}"
+: "${BLENDER_SRC:?set BLENDER_SRC to your patched blender v5.2.6 checkout}"
 BLENDER_BUILD="${BLENDER_BUILD:-$HOME/blender-build/blender_bin}"
 BIN="$BLENDER_BUILD/bin"
 

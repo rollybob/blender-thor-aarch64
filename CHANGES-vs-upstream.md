@@ -1,4 +1,7 @@
-# What we changed vs upstream Blender v5.2.2, and why
+# What we changed vs upstream Blender v5.2.6, and why
+
+The patches were written against v5.2.2 and apply unchanged to v5.2.6: upstream did not touch any file they
+modify between the two tags. Performance figures below were measured on 5.2.2 and not repeated on 5.2.6.
 
 The source delta is small (11 patches; see `PATCHES/`; 0009-0011 added in release r2). Each fix corresponds to a concrete wall hit
 when building Blender with CUDA-Cycles + OIDN + OSL + Vulkan on Jetson Thor (Blackwell sm_110,

@@ -2,7 +2,7 @@
 # Phase 2: configure + build + install Blender itself against the harvested deps (~15 min compile).
 set -euo pipefail
 
-: "${BLENDER_SRC:?set BLENDER_SRC to your patched blender v5.2.2 checkout}"
+: "${BLENDER_SRC:?set BLENDER_SRC to your patched blender v5.2.6 checkout}"
 BLENDER_BUILD="${BLENDER_BUILD:-$HOME/blender-build/blender_bin}"
 LIBDIR="${LIBDIR:-$BLENDER_SRC/lib/linux_arm64}"
 CUDA="${CUDA:-/usr/local/cuda-13}"

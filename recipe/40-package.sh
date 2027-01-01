@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phase 4 (optional): package a portable, SANITIZED tarball of the installed build.
-#   OUT_NAME=blender-5.2.2-thor-aarch64-cuda13 recipe/40-package.sh
+#   OUT_NAME=blender-5.2.6-thor-aarch64-cuda13 recipe/40-package.sh
 # Optional: EXCLUDE_FROM=<rsync exclude file>, PRE_PACK_HOOK=<shell snippet run on the staged tree>.
 # A build tree remembers where it was built: RUNPATHs, debug info, compiled OSL shaders (.oso), Python
 # sysconfig and bytecode caches, even the zstd-compressed Cycles kernels all embed absolute paths under the
@@ -15,7 +15,7 @@
 set -euo pipefail
 BLENDER_BUILD="${BLENDER_BUILD:-$HOME/blender-build/blender_bin}"
 OUT_DIR="${OUT_DIR:-$PWD}"
-OUT_NAME="${OUT_NAME:-blender-5.2.2-thor-aarch64-cuda13}"
+OUT_NAME="${OUT_NAME:-blender-5.2.6-thor-aarch64-cuda13}"
 STAGE="${STAGE:-$OUT_DIR/stage/bin}"
 SRC="${STAGE_SRC:-$BLENDER_BUILD/bin}"
 HERE="$(cd "$(dirname "$0")" && pwd)"

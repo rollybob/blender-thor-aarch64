@@ -35,15 +35,15 @@ Notes:
 - The armhf cross bits are pulled in by some deps' configure checks; `libdrm-dev` is required by our
   DRM/kmsgrab-enabled ffmpeg (see the libdrm patch in `PATCHES/`).
 
-## Get the source at tag v5.2.2 and apply the patches
+## Get the source at tag v5.2.6 and apply the patches
 IMPORTANT: Blender's Git-LFS objects (startup.blend, OCIO configs, fonts, assets) are NOT served by
 the GitHub mirror - you MUST point LFS at projects.blender.org or the binary segfaults at startup
 (WM_init) on 131-byte LFS pointer files.
 
 ```
 # GIT_LFS_SKIP_SMUDGE=1 stops the clone from smudging EVERY LFS blob on checkout (slow / can hang);
-# we pull only what we need next. --single-branch keeps just the v5.2.2 history.
-GIT_LFS_SKIP_SMUDGE=1 git clone --branch v5.2.2 --single-branch \
+# we pull only what we need next. --single-branch keeps just the v5.2.6 history.
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch v5.2.6 --single-branch \
     https://github.com/blender/blender.git
 cd blender
 git config lfs.url https://projects.blender.org/blender/blender.git/info/lfs

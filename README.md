@@ -1,6 +1,6 @@
-# Blender 5.2.2 for Jetson Thor (aarch64) with CUDA Cycles + OIDN + OSL + Vulkan
+# Blender 5.2.6 for Jetson Thor (aarch64) with CUDA Cycles + OIDN + OSL + Vulkan
 
-An **unofficial community build recipe** (and optional prebuilt binary) of Blender 5.2.2 LTS for
+An **unofficial community build recipe** (and optional prebuilt binary) of Blender 5.2.6 LTS for
 NVIDIA **Jetson AGX Thor** (Blackwell, sm_110) with GPU rendering enabled - the things no prebuilt
 aarch64 Blender gives you:
 
@@ -12,7 +12,11 @@ aarch64 Blender gives you:
   working in the GUI and fully headless (Thor ships a working NVIDIA Vulkan 1.4 driver).
 - **HarfBuzz + FriBidi** for complex-script and bidirectional (RTL) text shaping.
 
-> **Update 2026-11-01 - please use release `r3`.** r3 is r2 plus working **File > New templates**
+> **Update 2027-01-01 - now on Blender 5.2.6 LTS.** Same features and same 11 patches as 5.2.2 r3, plus
+> everything upstream fixed in 5.2.3 - 5.2.6 (299 commits, many of them crash and Cycles fixes). Bundled
+> brotli, pip and certifi are updated to upstream's 5.2.6 versions.
+
+> **Update 2026-11-01 (5.2.2 r3).** r3 is r2 plus working **File > New templates**
 > (2D Animation, Sculpting, Storyboarding, VFX, Video Editing). Earlier downloads (5.2.2 r1/r2 and 4.5.13)
 > shipped those as ~130-byte git-LFS placeholder files, so picking a template quietly opened the General
 > startup file instead. Nothing else changed (same binary, same GPU kernels). Already have r2? Fix it in
@@ -36,13 +40,13 @@ aarch64 Blender gives you:
   compute_90 PTX). Treat as best-effort.
 - **NOT supported:** Jetson **Orin (sm_87)** or older, x86_64 (use official builds), Windows/macOS.
 
-> Older release: **Blender 4.5.13 LTS** for the same platform is still available under
-> [Releases](../../releases) (`v4.5.13-thor-aarch64-cuda13-r2`) if you need it.
+> Older releases for the same platform are still available under [Releases](../../releases):
+> **5.2.2 LTS** (`v5.2.2-thor-aarch64-cuda13-r3`) and **4.5.13 LTS** (`v4.5.13-thor-aarch64-cuda13-r2`).
 
 ## Option A - run the prebuilt binary (if a Release is attached)
 1. Requires the target to have JetPack 7 / CUDA 13 driver (580+) installed (we do not bundle NVIDIA
    libraries; Cycles dlopens the system CUDA driver).
-2. Download `blender-5.2.2-thor-aarch64-cuda13-r3.tar.zst` from Releases, verify against `SHA256SUMS`,
+2. Download `blender-5.2.6-thor-aarch64-cuda13.tar.zst` from Releases, verify against `SHA256SUMS`,
    extract, run `./blender`.
 3. Sanity-check GPU rendering with the scripts in `verify/` (below).
 
@@ -54,7 +58,7 @@ then:
 # GIT_LFS_SKIP_SMUDGE avoids smudging every LFS blob on checkout (a plain clone can hang);
 # we then pull only the LFS files that get installed: datafiles (fonts/OCIO/startup), the bundled
 # assets (brushes, geometry-node assets) and the File > New app templates.
-GIT_LFS_SKIP_SMUDGE=1 git clone --branch v5.2.2 --single-branch \
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch v5.2.6 --single-branch \
     https://github.com/blender/blender.git && cd blender
 git config lfs.url https://projects.blender.org/blender/blender.git/info/lfs
 git lfs pull --include="release/datafiles/**,assets/**,scripts/startup/bl_app_templates_system/**"
@@ -85,7 +89,7 @@ silently to CPU if built wrong. Runtime proofs in `verify/`:
 - `blender -b --factory-startup -P verify/cycles_instancing_test.py` - linked duplicates, motion blur and
   SSS objects render on the GPU exactly as on the CPU (`RESULT: OK`). The first 5.2.2 build fails this.
 - `blender -b --factory-startup -P verify/app_templates_test.py` - every File > New template is a real
-  .blend and opens as its own setup, not the General fallback (`RESULT: OK`). r2 and older fail this.
+  .blend and opens as its own setup, not the General fallback (`RESULT: OK`). 5.2.2 r2 and older fail this.
 - `g++-14 -O2 -o check verify/gcc_slp_union_check.cpp && ./check` - does YOUR compiler have the GCC 14.1/14.2
   aarch64 bug behind it? Prints `OK` or `FAIL: .z/.w lost` (no Blender needed).
 
@@ -101,7 +105,7 @@ GPU (GCC 14.1/14.2 aarch64 miscompile), `0010`/`0011` tune the sm_110 Cycles ker
 
 ## Licensing
 - Blender is **GPL** (GPLv2-or-later; GPLv3 for parts). The corresponding source for any binary here
-  is upstream tag **v5.2.2** plus the patches in `PATCHES/` - both are provided.
+  is upstream tag **v5.2.6** plus the patches in `PATCHES/` - both are provided.
 - Bundled dependencies keep their own licenses; see `licenses/`.
 - Our own files in this repo (recipe scripts, docs, verify helpers) are dedicated to the public
   domain under CC0 - see `LICENSE`.
